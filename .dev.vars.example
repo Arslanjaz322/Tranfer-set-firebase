@@ -1,0 +1,6 @@
+# Copy to .dev.vars for `npm run cf:dev` (local Cloudflare runtime). Never commit .dev.vars.
+GOOGLE_CLIENT_ID="xxxx.apps.googleusercontent.com"
+GOOGLE_CLIENT_SECRET="your-google-client-secret"
+ADMIN_USERNAME="owner"
+ADMIN_PASSWORD="choose-a-long-password"
+ADMIN_SESSION_SECRET="any-long-random-text"

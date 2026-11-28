@@ -1,0 +1,32 @@
+{
+	"$schema": "node_modules/wrangler/config-schema.json",
+	"name": "tranfer-set",
+	"main": ".output/server/index.mjs",
+	"compatibility_date": "2026-11-01",
+	"compatibility_flags": [
+		"nodejs_compat"
+	],
+	"assets": {
+		"directory": ".output/public"
+	},
+	// Free Cloudflare D1 database (never pauses). Create it once with:
+	//   npx wrangler d1 create transfer-set-db
+	// then paste the printed database_id below. Full steps: DEPLOY-CLOUDFLARE.md
+	"d1_databases": [
+		{
+			"binding": "DB",
+			"database_name": "transfer-set-db",
+			"database_id": "7c955091-eca6-4a55-86a9-6eca00667f7f",
+			"migrations_dir": "migrations"
+		},
+		{
+			"binding": "transfer_set_db",
+			"database_name": "transfer-set-db",
+			"database_id": "7c955091-eca6-4a55-86a9-6eca00667f7f",
+			"remote": true
+		}
+	],
+	"observability": {
+		"enabled": true
+	}
+}
